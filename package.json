@@ -1,0 +1,19 @@
+{
+  "name": "habit-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An AI-ready habit tracking application focused on building positive habits and reflecting on setbacks.",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"No tests configured yet. Add a test runner when implementation begins.\" && exit 1"
+  },
+  "keywords": [
+    "habit-tracker",
+    "habit-building",
+    "productivity",
+    "react",
+    "nodejs",
+    "postgresql"
+  ],
+  "license": "UNLICENSED"
+}
