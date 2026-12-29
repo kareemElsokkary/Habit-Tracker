@@ -2,11 +2,11 @@
 
 ## 1. Product overview
 
-**Product name:** Habit Tracker  
+**Product name:** move  
 **Product type:** Web application  
 **Status:** MVP definition
 
-Habit Tracker helps people build positive habits and reduce unwanted habits by making daily actions visible and encouraging reflection when a habit is missed.
+move helps people build positive habits and reduce unwanted habits by making daily actions visible and encouraging reflection when a habit is missed.
 
 The MVP focuses on habit management, daily tracking, failure reflection, recovery planning, and simple progress statistics. AI-powered recommendations are intentionally deferred until the core experience is validated.
 
@@ -14,7 +14,7 @@ The MVP focuses on habit management, daily tracking, failure reflection, recover
 
 People often set goals but struggle to maintain consistency. Many habit apps record whether an action was completed but do not help users understand why they missed it or decide how to recover.
 
-Habit Tracker aims to connect tracking with reflection: users can see what happened, identify obstacles, and choose a manageable next step.
+move aims to connect tracking with reflection: users can see what happened, identify obstacles, and choose a manageable next step.
 
 ## 3. Target users
 
@@ -28,9 +28,11 @@ People who want to:
 
 1. Make it easy to create and manage habits.
 2. Make daily progress quick to record.
-3. Help users reflect constructively when they miss a habit.
-4. Show understandable progress over time.
-5. Establish a secure foundation for future personalization and optional AI support.
+3. Make calender that show the process of everyday
+4. Categorize habits into four types: Daily Habits, New Habits to Try, Habits to Reduce, and Habits to Quit.
+5. Help users reflect constructively when they miss a habit.
+6. Show understandable progress over time.
+7. Establish a secure foundation for future personalization and optional AI support.
 
 ## 5. MVP scope
 

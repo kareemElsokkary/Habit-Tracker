@@ -1,11 +1,30 @@
 {
-  "name": "habit-tracker",
+  "name": "move",
   "version": "0.1.0",
   "private": true,
   "description": "An AI-ready habit tracking application focused on building positive habits and reflecting on setbacks.",
   "type": "module",
+  "workspaces": [
+    "src/shared",
+    "src/backend",
+    "src/frontend"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
-    "test": "echo \"No tests configured yet. Add a test runner when implementation begins.\" && exit 1"
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w @move/backend\" \"npm run dev -w @move/frontend\"",
+    "build": "npm run build -w @move/frontend",
+    "start": "npm run start -w @move/backend",
+    "db:migrate": "npm run migrate -w @move/backend",
+    "db:seed": "npm run seed -w @move/backend",
+    "db:seed:test": "npm run seed:test -w @move/backend",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm test && npm run build"
   },
   "keywords": [
     "habit-tracker",
@@ -15,5 +34,14 @@
     "nodejs",
     "postgresql"
   ],
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  }
 }

@@ -1,0 +1,320 @@
+// Ready-made ideas for each category. Picking one opens the matching form
+// filled in; everything can be changed before saving.
+import { addDays } from './dates.js';
+
+export const HABIT_TEMPLATES = Object.freeze([
+  {
+    key: 'read',
+    details: { goals: ['Learn something new', 'Switch off before bed'] },
+    name: 'Read 20 pages',
+    tagline: 'Every evening',
+    schedule: { type: 'daily' },
+    targetDays: 30,
+    steps: ['Put my phone in another room', 'Read', 'Note one idea I liked'],
+  },
+  {
+    key: 'water',
+    details: { goals: ['Be healthier', 'Have more energy'] },
+    name: 'Drink 2 litres of water',
+    tagline: 'Every day',
+    schedule: { type: 'daily' },
+    targetDays: 30,
+    steps: [],
+  },
+  {
+    key: 'walk',
+    details: { goals: ['Be healthier', 'Clear my head'] },
+    name: 'Walk 8,000 steps',
+    tagline: 'Every day',
+    schedule: { type: 'daily' },
+    targetDays: 45,
+    steps: [],
+  },
+  {
+    key: 'workout',
+    details: { goals: ['Be healthier', 'Feel proud of myself'] },
+    name: 'Work out 30 minutes',
+    tagline: 'Mon, Wed, Fri',
+    schedule: { type: 'weekdays', days: [1, 3, 5] },
+    targetDays: 36,
+    steps: ['Pack my gym bag', 'Warm up', 'Main workout', 'Cool down and stretch'],
+  },
+  {
+    key: 'meditate',
+    details: { goals: ['Feel calmer'] },
+    name: 'Meditate 10 minutes',
+    tagline: 'Every morning',
+    schedule: { type: 'daily' },
+    targetDays: 60,
+    steps: [],
+  },
+  {
+    key: 'family',
+    details: { goals: ['Stay close to the people I love'] },
+    name: 'Call family',
+    tagline: 'Once a week',
+    schedule: { type: 'times_per_week', count: 1 },
+    targetDays: 12,
+    steps: [],
+  },
+]);
+
+export const GIVEUP_TEMPLATES = Object.freeze([
+  {
+    key: 'scrolling',
+    name: 'Read 10 pages instead',
+    tagline: 'Scrolling in bed',
+    targetDays: 30,
+    details: {
+      badHabit: 'Scrolling on my phone in bed',
+      goals: ['Sleep better', 'Have more energy'],
+      triggers: {
+        when: 'night',
+        why: 'I pick up my phone when I can’t sleep',
+        emotions: ['Bored', 'Tired'],
+        situations: ['Before bed', 'Phone in hand'],
+      },
+      place: 'Bed',
+    },
+  },
+  {
+    key: 'social',
+    name: 'Read, walk or call a friend instead',
+    tagline: 'Social media detox: hours won back',
+    targetDays: 30,
+    details: {
+      program: { key: 'social', minutesBefore: 180, limitMinutes: 30 },
+      badHabit: 'Endless social media scrolling',
+      goals: ['Have more time for what matters', 'Sleep better'],
+      triggers: {
+        when: 'evening',
+        why: 'I open the apps whenever I have a free moment',
+        emotions: ['Bored', 'Lonely'],
+        situations: ['Phone in hand', 'Before bed', 'Waiting'],
+      },
+      place: '',
+    },
+  },
+  {
+    key: 'sweets',
+    name: 'Have a cup of herbal tea instead',
+    tagline: 'Sweets at night',
+    targetDays: 30,
+    details: {
+      badHabit: 'Eating sweets in the evening',
+      goals: ['Be healthier', 'Sleep better'],
+      triggers: {
+        when: 'evening',
+        why: 'I snack when I relax in front of the TV',
+        emotions: ['Bored', 'Stressed'],
+        situations: ['Watching TV', 'After meals'],
+      },
+      place: 'Sofa',
+    },
+  },
+  {
+    key: 'smoking',
+    name: 'Take a 5-minute walk instead',
+    tagline: 'Quit smoking: money saved and health',
+    targetDays: 90,
+    details: {
+      program: { key: 'smoking', perDay: 15, packPrice: 8, perPack: 20 },
+      badHabit: 'Smoking',
+      goals: ['Be healthier', 'Save money', 'Be a good example for my family'],
+      triggers: {
+        when: 'anytime',
+        why: 'I smoke when I take a break or feel stressed',
+        emotions: ['Stressed', 'Bored'],
+        situations: ['After meals', 'At work', 'With friends'],
+      },
+      place: '',
+    },
+  },
+  {
+    key: 'snooze',
+    name: 'Get up with the first alarm',
+    tagline: 'Hitting snooze',
+    targetDays: 21,
+    details: {
+      badHabit: 'Hitting snooze again and again',
+      goals: ['Have more energy', 'Feel more in control'],
+      triggers: {
+        when: 'morning',
+        why: 'I go to bed too late and feel tired',
+        emotions: ['Tired'],
+        situations: ['Phone in hand'],
+      },
+      place: 'Bed',
+    },
+  },
+]);
+
+export const REDUCE_TEMPLATES = Object.freeze([
+  {
+    key: 'cigarettes',
+    name: 'Smoking cigarettes',
+    unit: 'cigarettes',
+    start: 20,
+    target: 0,
+    pace: 'fast',
+    tagline: '20 → 0, one less every day',
+  },
+  {
+    key: 'coffee',
+    name: 'Coffee',
+    unit: 'cups',
+    start: 5,
+    target: 1,
+    pace: 'steady',
+    tagline: '5 → 1 cup',
+  },
+  {
+    key: 'sugar',
+    name: 'Sugar in my drinks',
+    unit: 'teaspoons',
+    start: 6,
+    target: 0,
+    pace: 'steady',
+    tagline: '6 → 0 teaspoons',
+  },
+  {
+    key: 'screen',
+    name: 'Phone screen time',
+    unit: 'minutes',
+    start: 240,
+    target: 90,
+    pace: 'gentle',
+    tagline: '4 h → 1.5 h, weekly steps',
+  },
+  {
+    key: 'alcohol',
+    name: 'Drinking alcohol',
+    unit: 'drinks',
+    start: 4,
+    target: 0,
+    pace: 'steady',
+    tagline: '4 → 0 drinks',
+  },
+  {
+    key: 'soda',
+    name: 'Soft drinks',
+    unit: 'glasses',
+    start: 4,
+    target: 0,
+    pace: 'steady',
+    tagline: '4 → 0 glasses',
+  },
+]);
+
+// Plan tasks: [title, days after the start date].
+export const PLAN_TEMPLATES = Object.freeze([
+  {
+    key: 'exam',
+    category: 'study',
+    name: 'Exam preparation',
+    tagline: '2 weeks, 7 tasks',
+    days: 14,
+    items: [
+      ['Collect all notes and material', 0],
+      ['Make a study schedule', 0],
+      ['Summarise the first half of the topics', 4],
+      ['Summarise the second half', 8],
+      ['Do one past exam', 10],
+      ['Review weak topics', 12],
+      ['Pack pens, ID and calculator', 13],
+    ],
+  },
+  {
+    key: 'job',
+    category: 'work',
+    name: 'Job application',
+    tagline: '3 weeks, 6 tasks',
+    days: 21,
+    items: [
+      ['Update my CV', 0],
+      ['Find 10 interesting jobs', 3],
+      ['Write cover letters', 6],
+      ['Send applications', 8],
+      ['Prepare for interviews', 14],
+      ['Follow up on applications', 18],
+    ],
+  },
+  {
+    key: 'trip',
+    category: 'holiday',
+    name: 'Trip planning',
+    tagline: '4 weeks, 7 tasks',
+    days: 28,
+    items: [
+      ['Choose destination and dates', 0],
+      ['Book travel', 2],
+      ['Book accommodation', 3],
+      ['Check passport and insurance', 7],
+      ['Plan things to do', 14],
+      ['Check in online', 27],
+      ['Pack', 27],
+    ],
+  },
+  {
+    key: 'move',
+    category: 'home',
+    name: 'Moving house',
+    tagline: '6 weeks, 7 tasks',
+    days: 42,
+    items: [
+      ['Sign the new contract and give notice', 0],
+      ['Declutter and donate', 7],
+      ['Book movers or a van', 14],
+      ['Start packing', 21],
+      ['Change my address everywhere', 28],
+      ['Moving day', 40],
+      ['Clean the old place', 42],
+    ],
+  },
+  {
+    key: 'party',
+    category: 'event',
+    name: 'Birthday party',
+    tagline: '3 weeks, 6 tasks',
+    days: 21,
+    items: [
+      ['Pick a date and place', 0],
+      ['Send invitations', 3],
+      ['Plan food and drinks', 10],
+      ['Buy decorations', 14],
+      ['Shop for food', 19],
+      ['Set up and celebrate', 21],
+    ],
+  },
+  {
+    key: 'fit',
+    category: 'personal',
+    name: 'Get fit in 30 days',
+    tagline: '30 days, 5 milestones',
+    days: 30,
+    items: [
+      ['Choose a training plan', 0],
+      ['Finish week 1', 7],
+      ['Finish week 2', 14],
+      ['Finish week 3', 21],
+      ['Final workout and check my progress', 30],
+    ],
+  },
+]);
+
+/** A plan template turned into form values for a start date. */
+export function planFromTemplate(template, startDate) {
+  return {
+    name: template.name,
+    details: {
+      category: template.category,
+      startDate,
+      endDate: addDays(startDate, template.days),
+    },
+    items: template.items.map(([title, offset]) => ({
+      id: null,
+      title,
+      dueDate: addDays(startDate, offset),
+    })),
+  };
+}

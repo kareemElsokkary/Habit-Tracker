@@ -13,7 +13,7 @@ Before implementation:
 
 ## 2. Product boundaries
 
-- The product is a personal habit tracker.
+- The product is move, a personal habit tracker.
 - Prioritize the MVP described in `PRD.md`.
 - Do not introduce AI recommendations, social sharing, penalties, subscriptions, or other post-MVP features unless explicitly requested.
 - Do not silently change acceptance criteria or expand task scope.
